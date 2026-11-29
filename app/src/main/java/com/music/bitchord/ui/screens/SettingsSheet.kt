@@ -206,6 +206,7 @@ fun SettingsScreen(
     onSources: () -> Unit,
     onListenTogether: () -> Unit,
     onWearOs: () -> Unit,
+    onSpotifyCanvasAuth: () -> Unit,
     onAppLanguage: () -> Unit,
     onEditSignatureApi: () -> Unit,
     /**
@@ -443,9 +444,6 @@ fun SettingsScreen(
     // What is left after a keystroke is a different list, and the offset the
     // last one was scrolled to means nothing in it.
     val scrollState = rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }
-    // Opening a category must land at its top; the state is rememberSaveable and
-    // was otherwise still holding the main page's offset when the page changed.
-    LaunchedEffect(section) { scrollState.scrollTo(0) }
     var isFirstSearchComposition by remember { mutableStateOf(true) }
     LaunchedEffect(searchQuery) {
         if (isFirstSearchComposition) {
@@ -1368,6 +1366,26 @@ fun SettingsScreen(
                         checked = canvasOverCellular,
                         onCheckedChange = AppSettings::setCanvasOverCellular,
                     )
+                }
+                val spotifyCanvasTitle = stringResource(R.string.integrate_spotify_canvas)
+                row(spotifyCanvasTitle, "spotify", "canvas", divided = false) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = onSpotifyCanvasAuth)
+                            .padding(start = ROW_INSET, end = ROW_INSET, top = 4.dp, bottom = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = spotifyCanvasTitle,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Chevron()
+                    }
                 }
             }
             val artistSignaturesTitle = stringResource(R.string.artist_signatures)
@@ -2673,9 +2691,6 @@ private inline fun SearchableSettingsGroup(
         header = header.takeUnless { inPageHeader },
         footer = footer,
         topSpacing = if (inPageHeader) 0.dp else topSpacing,
-        // Cards on the main page are laid out side by side visually; keep the
-        // shorter ones (Audio quality) as tall as the rest of the grid.
-        minHeight = if (search.inPage) 0.dp else 320.dp,
     ) {
         scope.entries.forEachIndexed { index, entry ->
             when {
@@ -2716,8 +2731,6 @@ internal fun SettingsGroup(
     footer: String? = null,
     /** Room above the card, where there is no [header] to provide it. */
     topSpacing: Dp = 26.dp,
-    /** Minimum card height, used to even up the main page's cards. */
-    minHeight: Dp = 0.dp,
     content: @Composable () -> Unit,
 ) {
     if (header != null) {
@@ -2738,7 +2751,6 @@ internal fun SettingsGroup(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = minHeight)
             .padding(horizontal = GROUP_INSET)
             .clip(GroupShape)
             .background(MaterialTheme.colorScheme.surfaceVariant),
