@@ -43,6 +43,9 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
         ComponentName(context.packageName, "com.music.bitchord.$alias")
 
     companion object {
+        private const val PREFS = "app_icon_choice"
+        private const val KEY = "icon"
+
         fun current(context: Context): AppIcon {
             val pm = context.packageManager
             return entries.firstOrNull {
@@ -51,8 +54,35 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
             } ?: Default
         }
 
+        /**
+         * Android restores the manifest's enabled aliases on an update, so the
+         * previously chosen icon and the default one can both come back. That
+         * shows as two launcher entries for one app (and uninstalling either
+         * removes the whole package). Enforce exactly one on every launch.
+         */
+        fun reconcile(context: Context) {
+            val pm = context.packageManager
+            val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString(KEY, null)
+            val chosen = saved?.let { name -> entries.firstOrNull { it.name == name } }
+                ?: current(context)
+            val settled = entries.all { icon ->
+                pm.getComponentEnabledSetting(icon.component(context)) ==
+                    if (icon == chosen) {
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    } else {
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    }
+            }
+            if (!settled) apply(context, chosen)
+        }
+
         /** Enables [icon] before disabling the rest so there is never a moment with no launcher entry. */
         fun apply(context: Context, icon: AppIcon) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY, icon.name)
+                .apply()
             val pm = context.packageManager
             pm.setComponentEnabledSetting(
                 icon.component(context),
