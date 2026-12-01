@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
@@ -257,14 +258,22 @@ fun ThinSlider(
             val filled = size.width * fraction * fillFactor
             if (filled > 0f) {
                 val alpha = if (dragging) activeColor.alpha else mixPulse?.alpha(activeColor.alpha) ?: activeColor.alpha
-                drawRoundRect(
-                    color = activeColor.copy(alpha = alpha),
-                    size = Size(
-                        filled.coerceAtLeast(size.height * fillFactor).coerceAtMost(size.width),
-                        size.height,
-                    ),
-                    cornerRadius = radius,
-                )
+                val width = filled.coerceAtLeast(size.height * fillFactor).coerceAtMost(size.width)
+                // Apple Music's fill is only rounded where it meets the bar's
+                // own end: the moving edge is flat, so the playhead reads as a
+                // cut in the track rather than a second pill sliding along it.
+                // Drawing the full capsule clipped at the playhead gives that
+                // exactly, and keeps both outer corners when the bar is full.
+                val color = activeColor.copy(alpha = alpha)
+                if (width <= size.height) {
+                    // The tiny nub at zero stays a dot rather than a sliver
+                    // with one flat side.
+                    drawRoundRect(color = color, size = Size(size.height, size.height), cornerRadius = radius)
+                } else {
+                    clipRect(right = width) {
+                        drawRoundRect(color = color, size = size, cornerRadius = radius)
+                    }
+                }
             }
             val thumbPx = thumbRadius.toPx()
             if (thumbPx > 0f) {
