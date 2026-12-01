@@ -439,12 +439,14 @@ internal fun SleeveNerdStats(
     bestPart: @Composable () -> Unit = {},
 ) {
     val showNerdStats by PlayerSettings.showNerdStats.collectAsStateWithLifecycle()
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier,
-    ) {
-        if (showNerdStats) NerdStatsLines(song)
-        bestPart()
+    Box(modifier = modifier) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.align(Alignment.TopCenter),
+        ) {
+            if (showNerdStats) NerdStatsLines(song)
+        }
+        Box(Modifier.align(Alignment.BottomStart)) { bestPart() }
     }
 }
 
@@ -738,7 +740,7 @@ internal fun TransportRow(
 }
 
 /** ThinSlider's fixed touch target at the volume bar's size: 10dp + 22dp. */
-internal val VOLUME_ROW_HEIGHT = 32.dp
+internal val VOLUME_ROW_HEIGHT = 33.dp
 
 /** The volume bar between its two speaker glyphs. */
 @Composable
@@ -768,8 +770,8 @@ internal fun VolumeRow(
             value = value(),
             onValueChange = onValueChange,
             onValueChangeFinished = onValueChangeFinished,
-            idleHeight = 6.dp,
-            activeHeight = 10.dp,
+            idleHeight = 7.dp,
+            activeHeight = 11.dp,
             modifier = Modifier.weight(1f),
             vibrant = ink != null,
             activeColor = ink?.active ?: Color.White.copy(alpha = 0.92f),

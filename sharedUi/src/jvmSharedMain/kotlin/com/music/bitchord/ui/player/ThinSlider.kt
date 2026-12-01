@@ -94,8 +94,8 @@ fun ThinSlider(
      * unplayed bar so the mix is visible before it arrives.
      */
     transitionWindow: ClosedFloatingPointRange<Float>? = null,
-    idleHeight: Dp = 7.dp,
-    activeHeight: Dp = 10.dp,
+    idleHeight: Dp = 8.dp,
+    activeHeight: Dp = 11.dp,
     activeColor: Color = Color.White.copy(alpha = 0.92f),
     inactiveColor: Color = Color.White.copy(alpha = 0.26f),
     /** Halfway between the two track colours: visible against unplayed, invisible under played. */
@@ -116,7 +116,9 @@ fun ThinSlider(
         label = "sliderHeight",
     )
     val thumbRadius by animateDpAsState(
-        targetValue = if (dragging) 7.dp else 0.dp,
+        // Apple's playhead has no knob: the fill's flat edge is the whole
+        // affordance, including while the finger is down on it.
+        targetValue = 0.dp,
         animationSpec = spring(
             dampingRatio = 0.55f,
             stiffness = Spring.StiffnessMediumLow,

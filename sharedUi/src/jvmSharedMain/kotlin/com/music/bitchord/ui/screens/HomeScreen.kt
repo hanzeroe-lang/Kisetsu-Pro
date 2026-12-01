@@ -188,7 +188,7 @@ fun HomeScreen(
             },
         ) {
             if (title != null) {
-                item { HomeTitle(title, replayYear) }
+                item { HomeTitle(title, replayYear, listenerName) }
             }
             if (!signedIn && onSignIn != null) {
                 item {
@@ -463,6 +463,7 @@ fun CompactTrackRow(
 private fun HomeTitle(
     title: String,
     replayYear: ReplayYearBadge? = null,
+    listenerName: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val style = MaterialTheme.typography.displayLarge
@@ -476,18 +477,14 @@ private fun HomeTitle(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Home",
+                text = "Welcome, ",
                 style = style.copy(fontWeight = FontWeight.Bold),
-                color = Color(0xFFE53935),
-            )
-            Text(
-                text = "actually",
-                style = style.copy(fontWeight = FontWeight.Light),
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
-                text = "🌿",
-                style = style,
+                text = listenerName?.takeIf { it.isNotBlank() } ?: "Fanboy",
+                style = style.copy(fontWeight = FontWeight.Light),
+                color = Color(0xFFE53935),
             )
             if (replayYear != null) {
                 Spacer(Modifier.width(14.dp))
