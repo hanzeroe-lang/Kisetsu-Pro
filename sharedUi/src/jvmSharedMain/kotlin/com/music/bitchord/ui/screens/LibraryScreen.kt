@@ -142,9 +142,6 @@ fun LibraryScreen(
                     )
                 }
             }
-            item(key = "appleHeader") {
-                LibraryAppleHeader { title -> onShowAll(HomeShelf(title, emptyList())) }
-            }
             item(key = "replay") { replay() }
             if (links.isNotEmpty()) {
                 item(key = "links") { LibraryLinkList(links = links, onClick = onShelfItemClick) }

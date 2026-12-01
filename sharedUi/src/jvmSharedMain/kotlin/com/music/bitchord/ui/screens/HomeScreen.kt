@@ -989,6 +989,21 @@ internal fun ShelfCard(
                 trackKey = "local:smb",
                 icon = Icons.Rounded.Storage,
             )
+            "VLLM" -> Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(6.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(Res.drawable.liked_songs),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
+            }
             else -> {
                 Box(
                     modifier = Modifier
