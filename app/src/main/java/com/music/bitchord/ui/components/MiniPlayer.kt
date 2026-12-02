@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -412,6 +413,9 @@ fun MiniPlayer(
     /** Draw the bar with liquid glass instead of the frosted haze effect. */
     useGlass: Boolean = false,
 ) {
+    // The mini player's chrome is drawn over glass, which follows the theme:
+    // black ink in light mode, white in dark.
+    val ink = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color.Black else Color.White
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val haptics = rememberHaptics()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
@@ -518,14 +522,14 @@ fun MiniPlayer(
                 ExplicitSongTitle(
                     song = song,
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color.White,
-                    badgeColor = Color.White.copy(alpha = 0.7f),
+                    color = ink,
+                    badgeColor = ink.copy(alpha = 0.7f),
                     fadeOverflow = true,
                 )
                 FadingLine(
                     text = song.artist,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = ink.copy(alpha = 0.7f),
                 )
             }
             IconButton(
@@ -545,8 +549,7 @@ fun MiniPlayer(
                     // than the material icon's fully-rounded pills.
                     pausePainter = rememberVectorPainter(MiniPauseIcon),
                     contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
-                    tint = Color.White,
-                    // While loading, pulse like the player's scrubber instead
+                    tint = ink,
                     // of replacing the glyph with a spinning circle.
                     modifier = Modifier
                         .size(GLYPH_SIZE)
@@ -567,7 +570,7 @@ fun MiniPlayer(
             ) {
                 MiniPlayerNextGlyph(
                     motion = nextMotion,
-                    tint = Color.White.copy(alpha = if (controlsLocked) 0.3f else 1f),
+                    tint = ink.copy(alpha = if (controlsLocked) 0.3f else 1f),
                 )
             }
         }
