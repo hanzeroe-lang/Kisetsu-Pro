@@ -665,7 +665,7 @@ object AppSettings {
      * the page colour, title, credit and buttons — stays as it is. Off by
      * default, the framed sleeve being the page's own look.
      */
-    val fullBleedDetailArtwork = MutableStateFlow(false)
+    val fullBleedDetailArtwork = MutableStateFlow(true)
 
     /** Shows the track's total duration at the end of the player scrubber. */
     val showTotalDuration = MutableStateFlow(false)
@@ -1189,7 +1189,15 @@ object AppSettings {
         signatureApiEnabled.value = prefs.getBoolean(KEY_SIGNATURE_API_ENABLED, false)
         signatureApiUrl.value = normalizeSignatureApiUrl(prefs.getString(KEY_SIGNATURE_API_URL, "").orEmpty())
         fullBleedArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_ARTWORK, true)
-        fullBleedDetailArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_DETAIL_ARTWORK, false)
+        // Full-screen playlist artwork is the default. One-time upgrade so
+        // installs that predate it don't stay on the old flat cover.
+        if (!prefs.contains("full_bleed_detail_default_v2")) {
+            prefs.edit()
+                .putBoolean(KEY_FULL_BLEED_DETAIL_ARTWORK, true)
+                .putBoolean("full_bleed_detail_default_v2", true)
+                .apply()
+        }
+        fullBleedDetailArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_DETAIL_ARTWORK, true)
         showTotalDuration.value = prefs.getBoolean(KEY_SHOW_TOTAL_DURATION, false)
         // The old legacy mesh switch answers until a theme has been picked.
         playerTheme.value = runCatching {

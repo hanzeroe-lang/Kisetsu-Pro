@@ -121,7 +121,7 @@ val PAGE_GUTTER = 16.dp
  * top bar's controls. The same as [PAGE_GUTTER], so the bars' edges line up
  * with the content scrolling beneath them rather than sitting just outside it.
  */
-val BAR_GUTTER = 20.dp
+val BAR_GUTTER = 24.dp
 
 /** Where a divider under a track row starts: clear of the 52dp of artwork. */
 val ROW_DIVIDER_INSET = PAGE_GUTTER + 68.dp

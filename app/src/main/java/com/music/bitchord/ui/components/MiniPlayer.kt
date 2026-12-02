@@ -483,7 +483,8 @@ fun MiniPlayer(
                 .padding(
                     horizontal = ROW_PADDING_HORIZONTAL,
                     vertical = ROW_PADDING_VERTICAL,
-                ),
+                )
+                .padding(top = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // A music video plays here at its own 16:9, as the web player's

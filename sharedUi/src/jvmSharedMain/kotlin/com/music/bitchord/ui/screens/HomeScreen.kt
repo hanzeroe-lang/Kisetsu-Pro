@@ -483,7 +483,7 @@ private fun HomeTitle(
             Text(
                 text = listenerName?.takeIf { it.isNotBlank() } ?: "Fanboy",
                 style = style.copy(fontWeight = FontWeight.Light),
-                color = Color(0xFFE53935),
+                color = MaterialTheme.colorScheme.onBackground,
             )
         }
         Spacer(Modifier.height(14.dp))

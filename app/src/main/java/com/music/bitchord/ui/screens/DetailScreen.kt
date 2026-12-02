@@ -1010,7 +1010,26 @@ private fun ReleaseHeader(
                         painter = painterResource(R.drawable.liked_songs),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.matchParentSize(),
+                        modifier = Modifier
+                            .matchParentSize()
+                            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                            .drawWithContent {
+                                drawContent()
+                                // Same dissolve as the cover underneath, so the
+                                // heart image fades into the page instead of
+                                // ending as a solid square.
+                                drawRect(
+                                    brush = Brush.verticalGradient(
+                                        colorStops = Array(FADE_CURVE_STOPS + 1) { i ->
+                                            val t = i / FADE_CURVE_STOPS.toFloat()
+                                            t to Color.Black.copy(alpha = 1f - smootherStep(t))
+                                        },
+                                        startY = size.height * (1f - FULL_BLEED_FADE_FRACTION),
+                                        endY = size.height,
+                                    ),
+                                    blendMode = BlendMode.DstIn,
+                                )
+                            },
                     )
                 }
                 // Beside the still rather than inside its layer: a clip's
