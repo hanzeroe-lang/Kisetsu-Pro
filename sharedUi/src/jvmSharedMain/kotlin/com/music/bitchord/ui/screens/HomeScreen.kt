@@ -466,18 +466,17 @@ private fun HomeTitle(
     listenerName: String? = null,
     modifier: Modifier = Modifier,
 ) {
-    val style = MaterialTheme.typography.headlineLarge
+    val style = MaterialTheme.typography.headlineMedium
     val logoHeight = with(LocalDensity.current) { (style.fontSize * LOGO_TO_FONT).toDp() }
     Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp)) {
-        // The wordmark, and the year story's button right after it when there
-        // is a year to tell. Sized off the wordmark so the two keep their
-        // proportion under the system font scale.
-        Row(
-            modifier = Modifier.padding(bottom = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        // Wrapped sits above the greeting.
+        if (replayYear != null) {
+            ReplayYearButton(replayYear, height = logoHeight * 0.68f)
+            Spacer(Modifier.height(10.dp))
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Welcome, ",
+                text = "Hi, ",
                 style = style.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -486,11 +485,8 @@ private fun HomeTitle(
                 style = style.copy(fontWeight = FontWeight.Light),
                 color = Color(0xFFE53935),
             )
-            if (replayYear != null) {
-                Spacer(Modifier.width(14.dp))
-                ReplayYearButton(replayYear, height = logoHeight * 0.68f)
-            }
         }
+        Spacer(Modifier.height(14.dp))
         // "Listen now" is hidden for now; the wordmark above stays.
         // Text(
         //     text = title,
