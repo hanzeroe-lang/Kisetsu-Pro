@@ -471,7 +471,7 @@ private fun HomeTitle(
     Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp)) {
         // Wrapped sits above the greeting.
         if (replayYear != null) {
-            ReplayYearButton(replayYear, height = logoHeight * 0.68f)
+            ReplayYearButton(replayYear, height = logoHeight * 0.85f)
             Spacer(Modifier.height(10.dp))
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
