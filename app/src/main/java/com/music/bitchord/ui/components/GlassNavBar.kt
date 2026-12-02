@@ -233,8 +233,8 @@ fun GlassNavBar(
             // the expanded bar's middle runs along.
             inlineComponentSpacing = INLINE_SPACING,
             inlineBarPadding = PaddingValues(
-                start = INLINE_GUTTER - NAV_BAR_GUTTER,
-                end = INLINE_GUTTER - NAV_BAR_GUTTER,
+                start = (INLINE_GUTTER - NAV_BAR_GUTTER).coerceAtLeast(0.dp),
+                end = (INLINE_GUTTER - NAV_BAR_GUTTER).coerceAtLeast(0.dp),
                 bottom = INLINE_LIFT,
             ),
         ),
