@@ -1605,5 +1605,5 @@
     <string name="pure_white_player_glyphs">Pure white player glyphs</string>
     <string name="pure_white_player_glyphs_subtitle">Draws all player icons and controls in solid white, without the artwork colours</string>
     <string name="ios_style_player_glyphs">iOS 18 action buttons</string>
-    <string name="ios_style_player_glyphs_subtitle">Grey circular buttons, smaller hearts and a vertical three-dot menu on the player</string>
+    <string name="ios_style_player_glyphs_subtitle">Grey circular buttons, smaller glyphs and a vertical three-dot menu on the player</string>
 </resources>

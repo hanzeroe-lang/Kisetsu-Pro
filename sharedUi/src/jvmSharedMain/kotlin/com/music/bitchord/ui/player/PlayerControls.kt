@@ -1035,15 +1035,11 @@ private fun sliderInk(): SliderInk? =
  * change left to make. The filled star carries the state as a shape too —
  * see [BitChordIcons.StarFilled].
  */
-/** The like glyph: a heart with the iOS style on, the app's usual star otherwise. */
+/** The like glyph: always a star, filled when liked. */
 @Composable
 @ReadOnlyComposable
 internal fun playerLikeGlyph(liked: Boolean): ImageVector =
-    if (LocalIosStylePlayerGlyphs.current) {
-        if (liked) BitChordIcons.HeartFilled else BitChordIcons.Heart
-    } else {
-        if (liked) BitChordIcons.StarFilled else BitChordIcons.Star
-    }
+    if (liked) BitChordIcons.StarFilled else BitChordIcons.Star
 
 /** The more glyph: vertical dots with the iOS style on, horizontal otherwise. */
 @Composable
