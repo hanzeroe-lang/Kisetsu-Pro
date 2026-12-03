@@ -445,9 +445,12 @@ private fun SharedTransitionScope.InlineBar(
         horizontalArrangement = Arrangement.spacedBy(sizes.inlineComponentSpacing),
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .fillMaxWidth()
             .padding(sizes.inlineBarPadding)
-            .then(if (accessory == null) Modifier.wrapContentWidth() else Modifier)
+            // When there is no accessory the collapsed cluster must be allowed
+            // to measure itself. fillMaxWidth() here pins minWidth to the
+            // screen, so the later wrapContentWidth() cannot shrink the pill
+            // and its contents get clipped at the rim.
+            .then(if (accessory == null) Modifier.wrapContentWidth() else Modifier.fillMaxWidth())
             .height(IntrinsicSize.Max)
     ) {
         if (hasInlineTab) {

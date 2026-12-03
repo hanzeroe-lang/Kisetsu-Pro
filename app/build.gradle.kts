@@ -141,7 +141,7 @@ android {
         create("dev") {
             dimension = "env"
             applicationId = "com.kisetsu.pro.dev"
-            resValue("string", "app_name", "Kisetsu Pro Dev")
+            resValue("string", "app_name", "Sora Dev")
         }
         create("prod") {
             dimension = "env"

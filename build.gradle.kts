@@ -41,8 +41,8 @@ buildscript {
  * No "v" in the name â€” the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["kisetsuProVersionCode"] = 85
-extra["kisetsuProVersionName"] = "1.2.82"
+extra["kisetsuProVersionCode"] = 86
+extra["kisetsuProVersionName"] = "1.2.83"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
