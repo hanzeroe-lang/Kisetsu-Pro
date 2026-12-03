@@ -89,6 +89,10 @@ internal fun FrostedPlayerFrame(
     overlays: @Composable () -> Unit,
     content: @Composable () -> Unit,
 ) {
+    // Pure-white mode wins over the blend: no artwork colour may reach a glyph.
+    // Provided here so every player surface, including the bars and lyrics,
+    // sees the same decision without each reading the setting on its own.
+    val pureWhiteGlyphs by PlayerSettings.pureWhitePlayerGlyphs.collectAsStateWithLifecycle()
     if (frost != null && !live) {
         val open by rememberUpdatedState(overlayOpen)
         LaunchedEffect(frost) {
@@ -107,7 +111,8 @@ internal fun FrostedPlayerFrame(
         val source = if (frost != null) with(frost) { Modifier.frostSource() } else Modifier
         Box(Modifier.fillMaxSize().then(source)) {
             CompositionLocalProvider(
-                LocalPlayerChrome provides chrome,
+                LocalPlayerChrome provides (chrome && !pureWhiteGlyphs),
+                LocalPureWhiteGlyphs provides pureWhiteGlyphs,
                 LocalChromeSoftened provides softened,
                 content = content,
             )

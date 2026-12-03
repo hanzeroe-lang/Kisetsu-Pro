@@ -414,8 +414,14 @@ fun MiniPlayer(
     useGlass: Boolean = false,
 ) {
     // The mini player's chrome is drawn over glass, which follows the theme:
-    // black ink in light mode, white in dark.
-    val ink = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color.Black else Color.White
+    // black ink in light mode, white in dark. "Pure white player glyphs" opts
+    // out of that and keeps the controls white in both themes.
+    val pureWhiteGlyphs by AppSettings.pureWhitePlayerGlyphs.collectAsStateWithLifecycle()
+    val ink = when {
+        pureWhiteGlyphs -> Color.White
+        MaterialTheme.colorScheme.surface.luminance() > 0.5f -> Color.Black
+        else -> Color.White
+    }
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val haptics = rememberHaptics()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()

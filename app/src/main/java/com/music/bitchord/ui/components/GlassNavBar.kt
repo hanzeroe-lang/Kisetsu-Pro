@@ -125,10 +125,13 @@ fun GlassNavBar(
     // this shape, and a fresh RoundedCornerShape each pass means a fresh factory
     // lambda, which the tab bar sees as a changed argument and recomposes on.
     val pillShape = remember { ContinuousRoundedRectangle(percent = 50) }
+    val pureWhiteGlyphs by AppSettings.pureWhitePlayerGlyphs.collectAsStateWithLifecycle()
     val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
-    val neutralColor = if (isLight) Color.Black else Color.White
+    val neutralColor = if (pureWhiteGlyphs || !isLight) Color.White else Color.Black
     val selectedColor = Color(0xFF007AFF)
     val unselectedColor = if (isLight) Color(0xFF6C6C70) else Color(0xFF8E8E93)
+    // The docked mini player's glyphs follow the pure-white choice too; the
+    // navigation tabs themselves keep their theme colours.
     val contentColor = neutralColor
     val haptics = rememberHaptics()
 

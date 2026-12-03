@@ -18,6 +18,13 @@ import androidx.compose.ui.graphics.layer.drawLayer
 internal val LocalPlayerChrome = compositionLocalOf { false }
 
 /**
+ * "Pure white player glyphs": the controls ignore the artwork blend entirely
+ * and are drawn in solid white, including the ones that normally use a grey
+ * dodge ink to pull the cover's colour into them.
+ */
+internal val LocalPureWhiteGlyphs = compositionLocalOf { false }
+
+/**
  * Whether the boosted chrome (the bottom row, the bars, the timestamps) is
  * dodged a touch less: over the mesh backdrops, which are already lit with
  * the cover's own colours, the full boost read as too bright. The blurred
@@ -38,7 +45,11 @@ private const val CHROME_ALPHA_DROP = 0.15f
 @Composable
 @ReadOnlyComposable
 internal fun chromeWhite(alpha: Float): Color =
-    Color.White.copy(alpha = if (LocalPlayerChrome.current) alpha - CHROME_ALPHA_DROP else alpha)
+    if (LocalPureWhiteGlyphs.current) {
+        Color.White
+    } else {
+        Color.White.copy(alpha = if (LocalPlayerChrome.current) alpha - CHROME_ALPHA_DROP else alpha)
+    }
 
 /**
  * What [vibrantChrome] content is drawn in: a neutral ink, so the hue is all the backdrop's.

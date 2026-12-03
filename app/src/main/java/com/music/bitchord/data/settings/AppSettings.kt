@@ -556,6 +556,12 @@ object AppSettings {
      */
     val disableBlendEffects = MutableStateFlow(false)
 
+    /**
+     * Draws the player's glyphs, controls and mini-player ink in pure white,
+     * ignoring the artwork-derived blend and the theme's light-mode black ink.
+     */
+    val pureWhitePlayerGlyphs = MutableStateFlow(false)
+
     /** Real backdrop-sampled glass (blur, lens refraction) on the floating nav bar, Android 12+ only. */
     val liquidGlass = MutableStateFlow(true)
 
@@ -1167,6 +1173,7 @@ object AppSettings {
         smartVersionAlignment.value = prefs.getBoolean(KEY_SMART_VERSION_ALIGNMENT, true)
         reduceDynamicBlur.value = prefs.getBoolean(KEY_REDUCE_BLUR, false)
         disableBlendEffects.value = prefs.getBoolean(KEY_DISABLE_BLEND_EFFECTS, false)
+        pureWhitePlayerGlyphs.value = prefs.getBoolean(KEY_PURE_WHITE_PLAYER_GLYPHS, false)
         liquidGlass.value = prefs.getBoolean(KEY_LIQUID_GLASS, true)
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, true)
         glassFrost.value = prefs.getFloat(KEY_GLASS_FROST, if (glassPerformance.value) 1f else 0f).coerceIn(0f, 1f)
@@ -1495,12 +1502,14 @@ object AppSettings {
         playerTheme.value = PlayerTheme.DEFAULT
         liquidGlass.value = true
         fullBleedArtwork.value = true
+        pureWhitePlayerGlyphs.value = false
         showAutomixAnalysisButton.value = false
         navBarMeltTransition.value = true
         prefs.edit()
             .putString(KEY_PLAYER_THEME, PlayerTheme.DEFAULT.name)
             .putBoolean(KEY_LIQUID_GLASS, true)
             .putBoolean(KEY_FULL_BLEED_ARTWORK, true)
+            .putBoolean(KEY_PURE_WHITE_PLAYER_GLYPHS, false)
             .putBoolean(KEY_SHOW_AUTOMIX_ANALYSIS_BUTTON, false)
             .putBoolean(KEY_NAV_BAR_MELT, true)
             .apply()
@@ -1759,6 +1768,11 @@ object AppSettings {
     fun setDisableBlendEffects(value: Boolean) {
         disableBlendEffects.value = value
         prefs.edit().putBoolean(KEY_DISABLE_BLEND_EFFECTS, value).apply()
+    }
+
+    fun setPureWhitePlayerGlyphs(value: Boolean) {
+        pureWhitePlayerGlyphs.value = value
+        prefs.edit().putBoolean(KEY_PURE_WHITE_PLAYER_GLYPHS, value).apply()
     }
 
     fun setReduceDynamicBlur(value: Boolean) {
@@ -2612,6 +2626,7 @@ object AppSettings {
     private const val KEY_SMART_VERSION_ALIGNMENT = "smart_version_alignment"
     private const val KEY_REDUCE_BLUR = "reduce_dynamic_blur"
     private const val KEY_DISABLE_BLEND_EFFECTS = "disable_blend_effects"
+    private const val KEY_PURE_WHITE_PLAYER_GLYPHS = "pure_white_player_glyphs"
     private const val KEY_LIQUID_GLASS = "liquid_glass"
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_GLASS_FROST = "glass_frost"

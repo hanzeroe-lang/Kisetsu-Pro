@@ -968,6 +968,7 @@ private const val SCRUBBER_LABELS_DODGED = true
 @Composable
 @ReadOnlyComposable
 private fun brightRowInk(): Color = when {
+    LocalPureWhiteGlyphs.current -> Color.White
     !BOTTOM_ROW_BRIGHT -> VibrantChromeInk
     LocalChromeSoftened.current -> SoftenedChromeInk
     else -> BrightChromeInk
@@ -1007,7 +1008,13 @@ private data class SliderInk(val active: Color, val inactive: Color, val marker:
 /** Null where the bars are drawn as they always were. */
 @Composable
 private fun sliderInk(): SliderInk? =
-    if (LocalPlayerChrome.current && SLIDERS_DODGED) {
+    if (LocalPureWhiteGlyphs.current) {
+        SliderInk(
+            active = Color.White,
+            inactive = Color.White.copy(alpha = 0.35f),
+            marker = Color.White.copy(alpha = 0.75f),
+        )
+    } else if (LocalPlayerChrome.current && SLIDERS_DODGED) {
         SliderInk(
             active = sliderChromeInk(),
             // Enough of the cover to read as track, well short of the played part.
@@ -1098,8 +1105,12 @@ internal fun CircleGlyph(
  * The star and ⋯ discs' fill at [alpha]: under the blend, the ink at a few
  * times that strength, since a dodge laid on this thinly is next to nothing.
  */
+@Composable
+@ReadOnlyComposable
 private fun discFill(chrome: Boolean, alpha: Float = CIRCLE_DISC_ALPHA): Color =
-    if (chrome) {
+    if (LocalPureWhiteGlyphs.current) {
+        Color.White.copy(alpha = alpha)
+    } else if (chrome) {
         VibrantChromeInk.copy(alpha = (alpha * CIRCLE_DISC_DODGE_GAIN).coerceAtMost(1f))
     } else {
         Color.White.copy(alpha = alpha)
