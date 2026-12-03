@@ -25,6 +25,13 @@ internal val LocalPlayerChrome = compositionLocalOf { false }
 internal val LocalPureWhiteGlyphs = compositionLocalOf { false }
 
 /**
+ * iOS 18 action-button style for the player's like and more buttons: a resting
+ * grey disc behind a smaller glyph, with the more button's dots stacked
+ * vertically. Provided around the player frame, so the mini player is untouched.
+ */
+internal val LocalIosStylePlayerGlyphs = compositionLocalOf { false }
+
+/**
  * Whether the boosted chrome (the bottom row, the bars, the timestamps) is
  * dodged a touch less: over the mesh backdrops, which are already lit with
  * the cover's own colours, the full boost read as too bright. The blurred

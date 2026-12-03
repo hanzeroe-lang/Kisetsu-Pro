@@ -1594,4 +1594,8 @@
     <string name="drive_backup_row_subtitle">Копирование и синхронизация Replay между устройствами</string>
     <string name="drive_over_cellular">Синхронизировать по мобильной сети</string>
     <string name="drive_over_cellular_subtitle">Если выключено, автосинхронизация ждёт Wi-Fi</string>
+    <string name="pure_white_player_glyphs">Pure white player glyphs</string>
+    <string name="pure_white_player_glyphs_subtitle">Draws all player icons and controls in solid white, without the artwork colours</string>
+    <string name="ios_style_player_glyphs">iOS 18 action buttons</string>
+    <string name="ios_style_player_glyphs_subtitle">Grey circular buttons, smaller hearts and a vertical three-dot menu on the player</string>
 </resources>

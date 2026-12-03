@@ -93,6 +93,7 @@ internal fun FrostedPlayerFrame(
     // Provided here so every player surface, including the bars and lyrics,
     // sees the same decision without each reading the setting on its own.
     val pureWhiteGlyphs by PlayerSettings.pureWhitePlayerGlyphs.collectAsStateWithLifecycle()
+    val iosStyleGlyphs by PlayerSettings.iosStylePlayerGlyphs.collectAsStateWithLifecycle()
     if (frost != null && !live) {
         val open by rememberUpdatedState(overlayOpen)
         LaunchedEffect(frost) {
@@ -113,6 +114,7 @@ internal fun FrostedPlayerFrame(
             CompositionLocalProvider(
                 LocalPlayerChrome provides (chrome && !pureWhiteGlyphs),
                 LocalPureWhiteGlyphs provides pureWhiteGlyphs,
+                LocalIosStylePlayerGlyphs provides iosStyleGlyphs,
                 LocalChromeSoftened provides softened,
                 content = content,
             )

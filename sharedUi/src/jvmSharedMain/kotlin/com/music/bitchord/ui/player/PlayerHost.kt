@@ -294,6 +294,8 @@ interface PlayerSettingsSource {
     val disableBlendEffects: StateFlow<Boolean>
     /** Draws the player's glyphs and controls in solid white, ignoring the artwork's colours. */
     val pureWhitePlayerGlyphs: StateFlow<Boolean>
+    /** iOS 18 style action buttons: grey discs, smaller heart glyphs and vertical dots. */
+    val iosStylePlayerGlyphs: StateFlow<Boolean>
     val showNerdStats: StateFlow<Boolean>
     /** Whether the "Best Part" button is offered on the artwork. */
     val showBestPart: StateFlow<Boolean>

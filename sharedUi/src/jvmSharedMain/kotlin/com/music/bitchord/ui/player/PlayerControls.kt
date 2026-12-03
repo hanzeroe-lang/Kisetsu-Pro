@@ -81,6 +81,8 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Watch
@@ -1033,6 +1035,22 @@ private fun sliderInk(): SliderInk? =
  * change left to make. The filled star carries the state as a shape too —
  * see [BitChordIcons.StarFilled].
  */
+/** The like glyph: a heart with the iOS style on, the app's usual star otherwise. */
+@Composable
+@ReadOnlyComposable
+internal fun playerLikeGlyph(liked: Boolean): ImageVector =
+    if (LocalIosStylePlayerGlyphs.current) {
+        if (liked) BitChordIcons.HeartFilled else BitChordIcons.Heart
+    } else {
+        if (liked) BitChordIcons.StarFilled else BitChordIcons.Star
+    }
+
+/** The more glyph: vertical dots with the iOS style on, horizontal otherwise. */
+@Composable
+@ReadOnlyComposable
+internal fun playerMoreGlyph(): ImageVector =
+    if (LocalIosStylePlayerGlyphs.current) Icons.Rounded.MoreVert else Icons.Rounded.MoreHoriz
+
 @Composable
 internal fun CircleGlyph(
     icon: ImageVector,
@@ -1042,6 +1060,8 @@ internal fun CircleGlyph(
     haptic: Haptic = Haptic.Tap,
     modifier: Modifier = Modifier,
 ) {
+    val iosStyle = LocalIosStylePlayerGlyphs.current
+    val glyphSize = if (iosStyle) 20.dp else 26.dp
     val haptics = rememberHaptics()
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -1065,7 +1085,7 @@ internal fun CircleGlyph(
                 enabled = foreground,
                 reduceMotion = reduceMotion,
                 tint = Color.White.copy(alpha = 0.85f),
-                glyphSize = 26.dp,
+                glyphSize = glyphSize,
                 diameter = PLAYER_PRESS_CIRCLE_DIAMETER,
                 hasMotion = { false },
                 settled = { true },
@@ -1081,6 +1101,16 @@ internal fun CircleGlyph(
             },
         contentAlignment = Alignment.Center,
     ) {
+        // iOS 18's action buttons carry their own grey disc at rest, rather
+        // than only flashing one on press. 36 dp inside the 44 dp touch box.
+        if (iosStyle) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF8E8E93).copy(alpha = 0.42f)),
+            )
+        }
         Crossfade(
             targetState = icon,
             animationSpec = tween(durationMillis = 180),
@@ -1091,7 +1121,7 @@ internal fun CircleGlyph(
                 contentDescription = contentDescription,
                 tint = Color.White,
                 modifier = Modifier
-                    .size(26.dp)
+                    .size(glyphSize)
                     .graphicsLayer {
                         scaleX = scale
                         scaleY = scale

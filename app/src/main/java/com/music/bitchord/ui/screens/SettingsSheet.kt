@@ -255,6 +255,7 @@ fun SettingsScreen(
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val disableBlendEffects by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
     val pureWhitePlayerGlyphs by AppSettings.pureWhitePlayerGlyphs.collectAsStateWithLifecycle()
+    val iosStylePlayerGlyphs by AppSettings.iosStylePlayerGlyphs.collectAsStateWithLifecycle()
     val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
     val navBarMelt by AppSettings.navBarMeltTransition.collectAsStateWithLifecycle()
     val glassPerformance by AppSettings.glassPerformance.collectAsStateWithLifecycle()
@@ -1208,6 +1209,21 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setPureWhitePlayerGlyphs(!pureWhitePlayerGlyphs) },
+                )
+            }
+            val iosStyleGlyphsTitle = stringResource(R.string.ios_style_player_glyphs)
+            row(iosStyleGlyphsTitle, "ios", "18", "heart", "like", "glyph", "dots", "button") {
+                SettingsRow(
+                    icon = SfIcons.Heart,
+                    title = iosStyleGlyphsTitle,
+                    subtitle = stringResource(R.string.ios_style_player_glyphs_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = iosStylePlayerGlyphs,
+                            onCheckedChange = AppSettings::setIosStylePlayerGlyphs,
+                        )
+                    },
+                    onClick = { AppSettings.setIosStylePlayerGlyphs(!iosStylePlayerGlyphs) },
                 )
             }
             val liquidGlassTitle = stringResource(R.string.liquid_glass)

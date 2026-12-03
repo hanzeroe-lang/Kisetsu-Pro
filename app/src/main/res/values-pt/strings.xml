@@ -1565,4 +1565,8 @@
     <string name="drive_backup_row_subtitle">Backup e sincronização do Replay entre seus dispositivos</string>
     <string name="drive_over_cellular">Sincronizar usando dados móveis</string>
     <string name="drive_over_cellular_subtitle">Quando desativado, as sincronizações automáticas aguardam o Wi-Fi</string>
+    <string name="pure_white_player_glyphs">Pure white player glyphs</string>
+    <string name="pure_white_player_glyphs_subtitle">Draws all player icons and controls in solid white, without the artwork colours</string>
+    <string name="ios_style_player_glyphs">iOS 18 action buttons</string>
+    <string name="ios_style_player_glyphs_subtitle">Grey circular buttons, smaller hearts and a vertical three-dot menu on the player</string>
 </resources>

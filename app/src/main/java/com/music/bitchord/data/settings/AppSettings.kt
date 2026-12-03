@@ -562,6 +562,9 @@ object AppSettings {
      */
     val pureWhitePlayerGlyphs = MutableStateFlow(false)
 
+    /** iOS 18 style action buttons on the player: grey discs, smaller hearts and vertically stacked dots. */
+    val iosStylePlayerGlyphs = MutableStateFlow(false)
+
     /** Real backdrop-sampled glass (blur, lens refraction) on the floating nav bar, Android 12+ only. */
     val liquidGlass = MutableStateFlow(true)
 
@@ -1174,6 +1177,7 @@ object AppSettings {
         reduceDynamicBlur.value = prefs.getBoolean(KEY_REDUCE_BLUR, false)
         disableBlendEffects.value = prefs.getBoolean(KEY_DISABLE_BLEND_EFFECTS, false)
         pureWhitePlayerGlyphs.value = prefs.getBoolean(KEY_PURE_WHITE_PLAYER_GLYPHS, false)
+        iosStylePlayerGlyphs.value = prefs.getBoolean(KEY_IOS_STYLE_PLAYER_GLYPHS, false)
         liquidGlass.value = prefs.getBoolean(KEY_LIQUID_GLASS, true)
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, true)
         glassFrost.value = prefs.getFloat(KEY_GLASS_FROST, if (glassPerformance.value) 1f else 0f).coerceIn(0f, 1f)
@@ -1503,6 +1507,7 @@ object AppSettings {
         liquidGlass.value = true
         fullBleedArtwork.value = true
         pureWhitePlayerGlyphs.value = false
+        iosStylePlayerGlyphs.value = false
         showAutomixAnalysisButton.value = false
         navBarMeltTransition.value = true
         prefs.edit()
@@ -1510,6 +1515,7 @@ object AppSettings {
             .putBoolean(KEY_LIQUID_GLASS, true)
             .putBoolean(KEY_FULL_BLEED_ARTWORK, true)
             .putBoolean(KEY_PURE_WHITE_PLAYER_GLYPHS, false)
+            .putBoolean(KEY_IOS_STYLE_PLAYER_GLYPHS, false)
             .putBoolean(KEY_SHOW_AUTOMIX_ANALYSIS_BUTTON, false)
             .putBoolean(KEY_NAV_BAR_MELT, true)
             .apply()
@@ -1773,6 +1779,11 @@ object AppSettings {
     fun setPureWhitePlayerGlyphs(value: Boolean) {
         pureWhitePlayerGlyphs.value = value
         prefs.edit().putBoolean(KEY_PURE_WHITE_PLAYER_GLYPHS, value).apply()
+    }
+
+    fun setIosStylePlayerGlyphs(value: Boolean) {
+        iosStylePlayerGlyphs.value = value
+        prefs.edit().putBoolean(KEY_IOS_STYLE_PLAYER_GLYPHS, value).apply()
     }
 
     fun setReduceDynamicBlur(value: Boolean) {
@@ -2627,6 +2638,7 @@ object AppSettings {
     private const val KEY_REDUCE_BLUR = "reduce_dynamic_blur"
     private const val KEY_DISABLE_BLEND_EFFECTS = "disable_blend_effects"
     private const val KEY_PURE_WHITE_PLAYER_GLYPHS = "pure_white_player_glyphs"
+    private const val KEY_IOS_STYLE_PLAYER_GLYPHS = "ios_style_player_glyphs"
     private const val KEY_LIQUID_GLASS = "liquid_glass"
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_GLASS_FROST = "glass_frost"
