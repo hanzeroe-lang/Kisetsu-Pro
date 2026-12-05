@@ -1,8 +1,8 @@
-# 🎧 Sora
-
 <p align="center">
-  <img src="Logo.png" alt="Sora logo" width="120">
+  <img src="Banner.png" alt="Sora '26 — your music, beautifully organised" width="100%">
 </p>
+
+# 🎧 Sora
 
 <p align="center">
   <strong>A polished Android music player built for beautiful artwork, smart playback, and lyrics that actually keep up.</strong>
